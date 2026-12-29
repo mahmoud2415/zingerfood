@@ -2493,7 +2493,7 @@ const baseInitialMenuItems: MenuItem[] = [
   },
 ];
 
-const FAQOUS_MANSHIYA_ONLY = ['faqous-manshiya'];
+const SHAWARMA_BRANCHES = ['faqous-manshiya', 'ismailia'];
 const SHAWARMA_REPLACED_ITEM_IDS = new Set([
   'shawarma-syrian-sandwich',
   'shawarma-syrian-meal-single',
@@ -2546,7 +2546,7 @@ function makeShawarmaItem(
     descAr: '',
     basePrice,
     image: CATEGORY_DEFAULT_IMAGES.shawarma,
-    availableBranches: FAQOUS_MANSHIYA_ONLY,
+    availableBranches: SHAWARMA_BRANCHES,
     allowSpice: false,
     isAvailable: true,
     sizes,
@@ -2692,7 +2692,7 @@ const additionalMenuItems: MenuItem[] = [
     descAr: 'بيتزا بالشاورما حسب المنيو',
     basePrice: 170,
     image: CATEGORY_DEFAULT_IMAGES.pizza,
-    availableBranches: FAQOUS_MANSHIYA_ONLY,
+    availableBranches: SHAWARMA_BRANCHES,
     isAvailable: true,
     sizes: makeSizes(['وسط (M)', 170], ['كبير (L)', 200], ['إكس لارج (XL)', 230]),
   },
@@ -2703,7 +2703,7 @@ const additionalMenuItems: MenuItem[] = [
     descAr: 'كريب محشو بالشاورما',
     basePrice: 150,
     image: CATEGORY_DEFAULT_IMAGES.crepes,
-    availableBranches: FAQOUS_MANSHIYA_ONLY,
+    availableBranches: SHAWARMA_BRANCHES,
     isAvailable: true,
     sizes: makeSizes(['وسط (M)', 150], ['كبير (L)', 170], ['إكس لارج (XL)', 185]),
   },
@@ -2724,7 +2724,7 @@ const additionalMenuItems: MenuItem[] = [
     descAr: 'تومية عادية أو سبايسي',
     basePrice: 10,
     image: CATEGORY_DEFAULT_IMAGES.extras,
-    availableBranches: FAQOUS_MANSHIYA_ONLY,
+    availableBranches: SHAWARMA_BRANCHES,
     isAvailable: true,
     sizes: makeSizes(['عادي', 10], ['سبايسي', 10]),
     sizeLabelAr: 'اختر درجة التومية',
@@ -2736,7 +2736,7 @@ const additionalMenuItems: MenuItem[] = [
     descAr: 'تومية عادية أو سبايسي',
     basePrice: 15,
     image: CATEGORY_DEFAULT_IMAGES.extras,
-    availableBranches: FAQOUS_MANSHIYA_ONLY,
+    availableBranches: SHAWARMA_BRANCHES,
     isAvailable: true,
     sizes: makeSizes(['عادي', 15], ['سبايسي', 15]),
     sizeLabelAr: 'اختر درجة التومية',
@@ -2748,7 +2748,7 @@ const additionalMenuItems: MenuItem[] = [
     descAr: 'تشكيلة مخلل مشكل',
     basePrice: 10,
     image: CATEGORY_DEFAULT_IMAGES.extras,
-    availableBranches: FAQOUS_MANSHIYA_ONLY,
+    availableBranches: SHAWARMA_BRANCHES,
     isAvailable: true,
   },
 ];
@@ -2810,7 +2810,7 @@ const updatedBaseMenuItems = baseInitialMenuItems
 
     updated.availableBranches =
       item.category === 'shawarma' || shawarmaRelatedItemIds.has(item.id)
-        ? FAQOUS_MANSHIYA_ONLY
+        ? SHAWARMA_BRANCHES
         : undefined;
     updated.image =
       CATEGORY_DEFAULT_IMAGES[updated.category] || item.image || '/category_defaults/burgers.jpg';

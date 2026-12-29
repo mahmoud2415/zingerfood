@@ -32,7 +32,7 @@ export const categories: Category[] = [
     icon: "Flame",
     coverImage: "/covers/shawarma-category.svg",
     descAr: "ساندوتشات ووجبات الشاورما والبوكسات والفتة والأوزان والوجبات",
-    availableBranches: ["faqous-manshiya"],
+    availableBranches: ["faqous-manshiya", "ismailia"],
   },
   {
     id: "burgers",

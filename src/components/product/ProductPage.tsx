@@ -39,6 +39,11 @@ export const ProductPage: React.FC<ProductPageProps> = ({
   const { addToCart, selectedBranch, setSelectedBranch } = useCart();
   const { showToast } = useToast();
 
+  const availableBranchList = item.availableBranches
+    ? branches.filter((b) => item.availableBranches!.includes(b.id))
+    : [];
+  const availableBranchNames = availableBranchList.map((b) => b.name).join(' و ');
+
   const isAvailableInSelectedBranch =
     !item.availableBranches || item.availableBranches.includes(selectedBranch.id);
 
@@ -255,27 +260,29 @@ export const ProductPage: React.FC<ProductPageProps> = ({
 
         {/* Branch Exclusivity Banner */}
         {!isAvailableInSelectedBranch && (
-          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-cairo space-y-2">
+          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-cairo space-y-2.5">
             <div className="flex items-center gap-2 font-bold text-amber-200">
               <MapPin className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>هذا الصنف متوفر حصرياً في فرع فاقوس - شارع أبو دهشان</span>
+              <span>هذا الصنف متوفر في: {availableBranchNames || 'فروع محددة'}</span>
             </div>
             <p className="text-[11px] text-zinc-400">
-              فرعك المحدد حالياً هو ({selectedBranch.name}). لتتمكن من طلب هذا الصنف، يرجى التبديل إلى فرع فاقوس:
+              فرعك المحدد حالياً هو ({selectedBranch.name}). لتتمكن من طلب هذا الصنف، يرجى التبديل إلى أحد الفروع المتوفر بها:
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                const faqousBranch = branches.find((b) => b.id === 'faqous-manshiya');
-                if (faqousBranch) {
-                  setSelectedBranch(faqousBranch);
-                  showToast('تم التحويل إلى فرع فاقوس - شارع أبو دهشان بنجاح! 🔥');
-                }
-              }}
-              className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-cairo font-black text-xs transition-all shadow-sm active:scale-95"
-            >
-              التبديل إلى فرع فاقوس لطلب هذا الصنف 🚀
-            </button>
+            <div className="flex flex-wrap gap-2">
+              {availableBranchList.map((branch) => (
+                <button
+                  key={branch.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedBranch(branch);
+                    showToast(`تم التحويل إلى ${branch.name} بنجاح! 🔥`);
+                  }}
+                  className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-cairo font-black text-xs transition-all shadow-sm active:scale-95"
+                >
+                  التبديل إلى {branch.name} 🚀
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
@@ -283,7 +290,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
         <div className="flex justify-center pt-3 pb-10">
           <button
             onClick={isAvailableInSelectedBranch ? handleAddToCart : () => {
-              showToast('يرجى التحويل إلى فرع فاقوس لطلب هذا الصنف', 'warning');
+              showToast(`يرجى التحويل إلى ${availableBranchNames || 'أحد الفروع المتاحة'} لطلب هذا الصنف`, 'warning');
             }}
             disabled={!isAvailableInSelectedBranch}
             className={`flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full font-cairo font-black text-sm transition-all shadow-glow-yellow active:scale-95 w-full max-w-sm ${

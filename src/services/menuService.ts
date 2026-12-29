@@ -15,7 +15,7 @@ import { initialDeals } from '../data/dealsData';
 import { uploadToCloudinary, getCloudinaryConfig } from './cloudinaryService';
 import { getCategoryDefaultImage } from '../data/categories';
 
-const MENU_STORAGE_KEY = 'zinger_local_menu_items_v21';
+const MENU_STORAGE_KEY = 'zinger_local_menu_items_v22';
 const DEALS_STORAGE_KEY = 'zinger_local_deals_v12';
 const FIREBASE_OPERATION_TIMEOUT = 30000;
 

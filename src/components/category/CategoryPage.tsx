@@ -133,7 +133,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
               {category.availableBranches && (
                 <span className="inline-flex items-center gap-1 text-[10px] font-cairo font-black px-2 py-0.5 rounded-full bg-zinger-yellow/15 text-zinger-yellow border border-zinger-yellow/30">
                   <Sparkles className="w-3 h-3" />
-                  فرع فاقوس المنشية فقط
+                  فرعي فاقوس المنشية والإسماعيلية
                 </span>
               )}
             </div>

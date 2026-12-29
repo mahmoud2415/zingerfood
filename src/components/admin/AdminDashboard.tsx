@@ -176,7 +176,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       let itemToSave: MenuItem = {
         ...editingItem as MenuItem,
         availableBranches: isShawarmaRelated
-          ? ['faqous-manshiya']
+          ? (editingItem.availableBranches && editingItem.availableBranches.length > 0
+              ? editingItem.availableBranches
+              : ['faqous-manshiya', 'ismailia'])
           : editingItem.availableBranches,
       };
       if (pendingItemImage) {
@@ -548,9 +550,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               {item.badge}
                             </span>
                           )}
-                          {item.availableBranches && item.availableBranches.includes('faqous-manshiya') && (
+                          {item.availableBranches && item.availableBranches.length > 0 && (
                             <span className="text-[9px] font-cairo px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold shrink-0">
-                              فاقوس فقط
+                              {item.availableBranches.includes('faqous-manshiya') && item.availableBranches.includes('ismailia')
+                                ? 'فاقوس والإسماعيلية'
+                                : item.availableBranches.includes('faqous-manshiya')
+                                ? 'فاقوس فقط'
+                                : item.availableBranches.includes('ismailia')
+                                ? 'الإسماعيلية فقط'
+                                : 'فروع محددة'}
                             </span>
                           )}
                         </div>
@@ -868,21 +876,33 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   إتاحة الصنف بالفروع (Branch Availability)
                 </label>
                 <select
-                  value={editingItem.availableBranches && editingItem.availableBranches.length > 0 ? editingItem.availableBranches[0] : 'all'}
+                  value={
+                    !editingItem.availableBranches || editingItem.availableBranches.length === 0
+                      ? 'all'
+                      : editingItem.availableBranches.includes('faqous-manshiya') &&
+                        editingItem.availableBranches.includes('ismailia')
+                      ? 'faqous-manshiya,ismailia'
+                      : editingItem.availableBranches[0]
+                  }
                   onChange={(e) => {
                     const val = e.target.value;
                     setEditingItem({
                       ...editingItem,
-                      availableBranches: val === 'all' ? undefined : [val],
+                      availableBranches:
+                        val === 'all'
+                          ? undefined
+                          : val.split(',').filter(Boolean),
                     });
                   }}
                   className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white outline-none font-cairo"
                 >
                   <option value="all">متاح في كافة الفروع (الافتراضي)</option>
-                  <option value="faqous-manshiya">فرع فاقوس المنشية فقط (الشاورما والأصناف المرتبطة بها)</option>
+                  <option value="faqous-manshiya,ismailia">فرعي فاقوس المنشية والإسماعيلية (الشاورما والأصناف المرتبطة بها)</option>
+                  <option value="faqous-manshiya">فرع فاقوس المنشية فقط</option>
+                  <option value="ismailia">فرع الإسماعيلية فقط</option>
                 </select>
                 <p className="text-[10px] text-zinc-500 font-cairo mt-1">
-                  عند تحديد فرع فاقوس فقط، لن يظهر هذا الصنف لعملاء فروع الإسماعيلية وأبو كبير وكفر العدوي.
+                  يمكنك تحديد الفروع المتوفر بها هذا الصنف ليظهر فقط لعملائها.
                 </p>
               </div>
 
