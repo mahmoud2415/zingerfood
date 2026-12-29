@@ -23,6 +23,8 @@ import { Footer } from './components/layout/Footer';
 import { AdminLoginModal } from './components/admin/AdminLoginModal';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 import { BranchSelectorModal } from './components/branch/BranchSelectorModal';
+import { NewYear2027Banner } from './components/seasonal/NewYear2027Banner';
+import { NewYearFireworks } from './components/seasonal/NewYearFireworks';
 
 type ViewState =
   | { type: 'home' }
@@ -222,6 +224,9 @@ const MainApp: React.FC = () => {
 
       {/* 3. Main Home Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-6 pb-28 space-y-10">
+        {/* Seasonal New Year 2027 Celebration & Countdown */}
+        <NewYear2027Banner onOpenDeals={navigateToDeals} />
+
         {/* Dedicated Deals Section Showcase Card */}
         <DealsShowcaseCard deals={deals} onOpenDeals={navigateToDeals} />
 
@@ -282,6 +287,7 @@ export default function App() {
       <CartProvider>
         <MainApp />
         <BranchSelectorModal />
+        <NewYearFireworks />
         <Analytics />
       </CartProvider>
     </ToastProvider>

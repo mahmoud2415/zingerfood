@@ -104,3 +104,58 @@
   box-shadow: 0 16px 32px -8px rgba(255, 208, 0, 0.15);
   border-color: rgba(255, 208, 0, 0.35);
 }
+
+/* New Year 2027 Festive Animations */
+@keyframes nyTwinkle {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes nyFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes nyShimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.ny-twinkle {
+  animation: nyTwinkle 2.8s ease-in-out infinite;
+}
+
+.ny-float {
+  animation: nyFloat 3.2s ease-in-out infinite;
+}
+
+.ny-shimmer-text {
+  background: linear-gradient(90deg, #FFD000 0%, #FFF7C2 45%, #FFB800 55%, #FFD000 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nyShimmer 4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-twinkle,
+  .ny-float,
+  .ny-shimmer-text {
+    animation: none;
+  }
+}

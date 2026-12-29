@@ -4,6 +4,7 @@ import { branches } from '../../data/branches';
 import { Branch } from '../../types';
 import { useCart } from '../../context/CartContext';
 import { useToast } from '../../context/ToastContext';
+import { isNewYearSeason, triggerNewYearFireworks } from '../seasonal/NewYearFireworks';
 
 interface BranchSelectorModalProps {
   isOpen?: boolean;
@@ -35,6 +36,11 @@ export const BranchSelectorModal: React.FC<BranchSelectorModalProps> = ({
     setSelectedBranch(branch);
     showToast(`تم تحديد ${branch.name} بنجاح! تصفح القائمة الآن 🔥`);
     handleClose();
+    if (isNewYearSeason()) {
+      window.setTimeout(() => {
+        triggerNewYearFireworks();
+      }, 150);
+    }
   };
 
   return (
@@ -121,10 +127,15 @@ export const BranchSelectorModal: React.FC<BranchSelectorModalProps> = ({
                         {branch.name}
                       </span>
                       {hasShawarma && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-cairo font-black px-2 py-0.5 rounded-full bg-zinger-yellow/15 text-zinger-yellow border border-zinger-yellow/30">
-                          <Sparkles className="w-3 h-3" />
-                          الشاورما والأصناف المرتبطة بها
-                        </span>
+                        <>
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-zinger-yellow text-black text-[10px] font-heading font-black uppercase tracking-wider shadow-glow-yellow-sm animate-pulse">
+                            NEW
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-[10px] font-cairo font-black px-2 py-0.5 rounded-full bg-zinger-yellow/15 text-zinger-yellow border border-zinger-yellow/35">
+                            <Sparkles className="w-3 h-3" />
+                            الشاورما جديدة هنا
+                          </span>
+                        </>
                       )}
                     </div>
 
